@@ -18,6 +18,11 @@ class MainActivity : AppCompatActivity() {
         viewModel.rolls.observe(this) { rolls ->
             binding.textRolls.text = rolls.joinToString(", ")
         }
-        binding.buttonRoll.setOnClickListener { viewModel.rollDice(4) }
+        binding.buttonRoll.setOnClickListener {
+            val diceCountStr = binding.inputDiceCount.text.toString()
+            val diceCount = if (diceCountStr.isEmpty()) 1 else diceCountStr.toInt()
+            
+            viewModel.rollDice(diceCount)
+        }
     }
 }

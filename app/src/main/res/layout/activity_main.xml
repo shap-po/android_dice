@@ -12,36 +12,107 @@
         android:layout_width="200dp"
         android:layout_height="wrap_content"
         android:text="@string/roll"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/tv_rolls"
-        app:layout_constraintVertical_bias="0.5" />
+        app:layout_constraintTop_toBottomOf="@+id/et_dice_count" />
 
     <TextView
         android:id="@+id/tv_rolls"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        tools:text="Rolls will be displayed here"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.5" />
+        app:layout_constraintTop_toBottomOf="@id/flow"
+        tools:text="Rolls will be displayed here" />
 
     <EditText
         android:id="@+id/et_dice_count"
         android:layout_width="200dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
         android:ems="10"
         android:hint="Enter dice count"
         android:inputType="number"
         android:maxLength="1"
         android:textAlignment="center"
-        app:layout_constraintBottom_toTopOf="@+id/btn_roll"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/flow" />
+
+    <androidx.constraintlayout.helper.widget.Flow
+        android:id="@+id/flow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:constraint_referenced_ids="iv_dice_0,iv_dice_1,iv_dice_2,iv_dice_3,iv_dice_4,iv_dice_5,iv_dice_6,iv_dice_7,iv_dice_8"
+        app:flow_maxElementsWrap="3"
+        app:flow_wrapMode="chain"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/iv_dice_0"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        app:srcCompat="@drawable/dice_1" />
+
+    <ImageView
+        android:id="@+id/iv_dice_1"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:visibility="visible"
+        app:srcCompat="@drawable/dice_1" />
+
+    <ImageView
+        android:id="@+id/iv_dice_2"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:visibility="visible"
+        app:srcCompat="@drawable/dice_1" />
+
+    <ImageView
+        android:id="@+id/iv_dice_3"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:visibility="visible"
+        app:srcCompat="@drawable/dice_1" />
+
+    <ImageView
+        android:id="@+id/iv_dice_4"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:visibility="visible"
+        app:srcCompat="@drawable/dice_1" />
+
+    <ImageView
+        android:id="@+id/iv_dice_5"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:visibility="visible"
+        app:srcCompat="@drawable/dice_1" />
+
+    <ImageView
+        android:id="@+id/iv_dice_6"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:visibility="visible"
+        app:srcCompat="@drawable/dice_1" />
+
+    <ImageView
+        android:id="@+id/iv_dice_7"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:visibility="visible"
+        app:srcCompat="@drawable/dice_1" />
+
+    <ImageView
+        android:id="@+id/iv_dice_8"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:visibility="visible"
+        app:srcCompat="@drawable/dice_1" />
 </androidx.constraintlayout.widget.ConstraintLayout>

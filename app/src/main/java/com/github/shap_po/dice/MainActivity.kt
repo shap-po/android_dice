@@ -14,19 +14,19 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         viewModel.rolls.observe(this) { rolls ->
-            binding.textRolls.text = rolls.joinToString(", ")
+            binding.tvRolls.text = rolls.joinToString(", ")
         }
         viewModel.rolling.observe(this) { rolling ->
-            binding.buttonRoll.text = if (rolling) "Stop" else "Roll"
-            binding.inputDiceCount.isEnabled = !rolling
+            binding.btnRoll.text = if (rolling) "Stop" else "Roll"
+            binding.etDiceCount.isEnabled = !rolling
         }
-        binding.buttonRoll.setOnClickListener {
+        binding.btnRoll.setOnClickListener {
             if (viewModel.rolling.value == true) {
                 viewModel.stopRolling()
                 return@setOnClickListener
             }
 
-            val diceCountStr = binding.inputDiceCount.text.toString()
+            val diceCountStr = binding.etDiceCount.text.toString()
             val diceCount = if (diceCountStr.isEmpty()) 1 else diceCountStr.toInt()
 
             viewModel.rollDice(diceCount)

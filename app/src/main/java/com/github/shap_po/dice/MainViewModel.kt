@@ -33,6 +33,7 @@ class MainViewModel : ViewModel() {
 
     fun stopRolling() {
         job?.cancel()
+        job = null
         _rolling.value = false
     }
 }

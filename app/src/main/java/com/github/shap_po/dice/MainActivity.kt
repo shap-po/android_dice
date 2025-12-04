@@ -17,7 +17,7 @@ class MainActivity : AppCompatActivity() {
             binding.tvRolls.text = rolls.joinToString(", ")
         }
         viewModel.rolling.observe(this) { rolling ->
-            binding.btnRoll.text = if (rolling) "Stop" else "Roll"
+            binding.btnRoll.setText(if (rolling) R.string.stop_roll else R.string.roll)
             binding.etDiceCount.isEnabled = !rolling
         }
         binding.btnRoll.setOnClickListener {

@@ -16,10 +16,19 @@ class MainActivity : AppCompatActivity() {
         viewModel.rolls.observe(this) { rolls ->
             binding.textRolls.text = rolls.joinToString(", ")
         }
+        viewModel.rolling.observe(this) { rolling ->
+            binding.buttonRoll.text = if (rolling) "Stop" else "Roll"
+            binding.inputDiceCount.isEnabled = !rolling
+        }
         binding.buttonRoll.setOnClickListener {
+            if (viewModel.rolling.value == true) {
+                viewModel.stopRolling()
+                return@setOnClickListener
+            }
+
             val diceCountStr = binding.inputDiceCount.text.toString()
             val diceCount = if (diceCountStr.isEmpty()) 1 else diceCountStr.toInt()
-            
+
             viewModel.rollDice(diceCount)
         }
     }
